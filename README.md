@@ -2,7 +2,7 @@
 
 A jury scoring tool with an admin view, built from the Challenge-tool with the same functionality and no colour scheme (plain black, white and grey). Jurors read about each organisation, score it against six criteria, and give a yes or no verdict with a comment. Admins see every score side by side in the admin view, feed in the M&E score, and record the final verdict.
 
-Stack: Next.js 14 (App Router), TypeScript, Prisma, **Postgres**. Hosted on Vercel.
+Stack: Next.js 14 (App Router), TypeScript, Prisma, **Postgres**, Node 24. Hosted on Vercel.
 
 ## What each role sees
 
@@ -91,29 +91,25 @@ Each organisation can have a PDF fact sheet from the M&E partner.
 
 ## Deploy on Vercel
 
-1. **Create a Postgres database.** Easiest: in the Vercel project, Storage > Create > Neon (Postgres). Any Postgres works. You need two connection strings: a pooled one and a direct one. For Neon, the pooled string has `-pooler` in the host.
-2. **Import the GitHub repo** `sno-tech-nudge/DNC-tool` into Vercel (framework: Next.js; the build uses the `vercel-build` script).
-3. **Set environment variables** (Project Settings > Environment Variables, for Production and Preview):
+Nothing has to be run by hand: the build applies the migrations and, on the very first deploy, creates the two starting accounts.
+
+1. **Import the GitHub repo** `sno-tech-nudge/DNC-tool` into Vercel (Add New > Project). The framework (Next.js), the build command (`npm run vercel-build`), the region (`sin1`, Singapore) and Node 24 all come from the repo.
+2. **Add a Postgres database** to the project: Storage > Create > Neon (or any Postgres). Neon's integration adds `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) to the project. With another provider, add those two yourself; with only one connection string, put it in both.
+3. **Set the other environment variables** (Project Settings > Environment Variables, for Production and Preview):
 
    | name | value |
    |---|---|
-   | `DATABASE_URL` | pooled connection string |
-   | `DATABASE_URL_UNPOOLED` | direct connection string |
-   | `AUTH_SECRET` | a long random string, for example `openssl rand -hex 32`. **Required**: the app refuses to sign sessions in production without it. |
+   | `AUTH_SECRET` | a long random string, for example `openssl rand -hex 32`. **Required**: sign-in fails in production without it. |
+   | `SEED_PASSWORD_ADMIN` | password for the starting admin, `gaurang.wadhawan@thenudge.org` |
+   | `SEED_PASSWORD_JUROR1` | password for the starting juror, `gaurangwadhawan3@gmail.com` |
 
-   If you used Vercel's Neon integration, it creates differently named variables (`POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING`). Add `DATABASE_URL` and `DATABASE_URL_UNPOOLED` with those values.
-4. **Deploy.** Every build runs `prisma generate`, applies any new migrations (`prisma migrate deploy`) and builds the app. New database columns and tables arrive with the deploy, so there is no separate step for them.
-5. **First-time setup only: create the first accounts and organisations** from your own machine (Vercel does not run the seed):
+4. **Deploy** (or redeploy, so the new variables are picked up). Every build runs `prisma generate`, `prisma migrate deploy`, `prisma/bootstrap.ts` and `next build`.
+   - The bootstrap step creates the two starting accounts **only while the database has no accounts at all**. After that it does nothing: it never resets a password and never re-creates someone removed in settings. If the two password variables are missing it skips and the build carries on.
+5. Open the Vercel URL and sign in as the admin. Add the rest of the team, and change passwords, from **settings > team**.
 
-   ```bash
-   npm install
-   cp .env.example .env     # put the SAME DATABASE_URL and DATABASE_URL_UNPOOLED as Vercel in .env
-   # also set SEED_PASSWORD_ADMIN and SEED_PASSWORD_JUROR1 (and SEED_PASSWORD) in .env
-   npm run db:seed
-   ```
-6. Open the Vercel URL and sign in. Add the rest of the team from **settings > team**.
+Organisations: there are none until `data/orgs.json` is imported (see "Organisation data"). That import runs from a machine with the production `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in `.env`.
 
-> **Do not run `npm run db:seed` on a live database.** It resets the password of every seeded account (the admin and juror 1) and re-creates any of them that were removed. Manage people from settings instead, and use `db:import-orgs` and `db:import-factsheets` for content.
+> **Do not run `npm run db:seed` on a live database.** It resets the password of both starting accounts and re-creates them if they were removed. Manage people from settings instead, and use `db:import-orgs` and `db:import-factsheets` for content.
 
 If login says "incorrect email or password": check the email is the exact id shown in settings (ids were sometimes edited after an account was created) and that the password is the one set for that person. An admin can set a new one from settings > team.
 
@@ -140,6 +136,7 @@ Seed accounts (fresh databases only): admin `gaurang.wadhawan@thenudge.org`; jur
 | `npm run lint` | type-check plus the style gate (`scripts/check-style.mjs`) |
 | `npm run build` | production build |
 | `npm run setup` | apply migrations and seed (fresh database) |
+| `npm run db:bootstrap` | create the two starting accounts if the database has no accounts (runs in every Vercel build) |
 | `npm run db:migrate` | create a new migration during development |
 | `npm run db:seed` | seed accounts and organisations (see the warning above) |
 | `npm run db:import-orgs` | load or remove organisations from `data/orgs.json` |

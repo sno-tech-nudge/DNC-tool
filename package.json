@@ -12,9 +12,10 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
-    "vercel-build": "prisma generate && prisma migrate deploy && next build",
+    "vercel-build": "prisma generate && prisma migrate deploy && tsx prisma/bootstrap.ts && next build",
     "db:import-orgs": "tsx scripts/import-orgs.ts",
-    "db:import-factsheets": "tsx scripts/import-factsheets.ts"
+    "db:import-factsheets": "tsx scripts/import-factsheets.ts",
+    "db:bootstrap": "tsx prisma/bootstrap.ts"
   },
   "dependencies": {
     "@prisma/client": "5.18.0",
@@ -33,6 +34,6 @@
     "typescript": "5.5.4"
   },
   "engines": {
-    "node": ">=18.18"
+    "node": "24.x"
   }
 }
