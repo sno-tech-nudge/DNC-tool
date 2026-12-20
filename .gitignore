@@ -11,3 +11,4 @@ data/factsheets/
 
 .vercel
 .env*
+!.env.example
