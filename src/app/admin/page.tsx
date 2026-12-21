@@ -22,7 +22,7 @@ export default async function AdminView() {
   return (
     <Shell user={user}>
       <PageBanner
-        eyebrow="DNC tool · admin"
+        eyebrow="Digital Naukri Challenge · admin"
         title="admin view"
       />
       <div className="wrap stack">

@@ -1,4 +1,4 @@
-# DNC tool
+# Digital Naukri Challenge
 
 A jury scoring tool with an admin view, built from the Challenge-tool with the same functionality and no colour scheme (plain black, white and grey). Jurors read about each organisation, score it against six criteria, and give a yes or no verdict with a comment. Admins see every score side by side in the admin view, feed in the M&E score, and record the final verdict.
 
@@ -30,7 +30,7 @@ Stack: Next.js 14 (App Router), TypeScript, Prisma, **Postgres**, Node 24. Hoste
   - *team*: add a member (name, login id which is their email, password with a generate button), edit name or id, reset a password (leave the field empty to keep it), or remove them. **Removing a member also deletes every review they submitted**; the confirmation says how many, and the affected organisations' jury scores and final scores change. Removal cannot be undone, and you cannot remove yourself or the last admin.
   - *activity log*: who submitted, updated or cleared a review, changed a verdict, edited the M&E score, or changed a team member, in India time. Passwords are never written to the log.
 
-There is no colour scheme and no dark mode: every page is plain black, white and grey, with system fonts. The sign-in page is a plain card.
+There is no colour scheme and no dark mode: every page inside the tool is plain black, white and grey, with system fonts. The one exception is the sign-in page, which follows the poster layout of the aahaar bazaar challenge with the look of the [Digital Naukri Challenge page](https://www.thenudge.org/digital-naukri-challenge/): the finalists photo under a brown (#693d30) overlay, the The/Nudge Prize logo, "Digital Naukri Challenge" and "Homemakers as Nation Builders" in Montserrat, and the sign-in card. Its images are `src/app/login/login-bg.webp` and `src/app/login/prize-logo.webp`, taken from that page.
 
 On screens 860px wide or narrower the details and the scoring column stack. On larger screens the page scrolls as one, with the scoring column pinned beside the details.
 
@@ -69,7 +69,7 @@ At the team's request these are hidden but their content stays in the data, so t
 
 Organisation content lives in the database (`Org.details`, a JSON of `{ sectionKey: Block[] }`; the block shapes are in `src/lib/orgSections.ts`). It is loaded from a local file, so the real data is never committed:
 
-- **`data/orgs.json`** (git-ignored): one entry per organisation with `key`, `name`, `website`, `internalQueries`, and `details`. M&E scores can also be given here (`ecociateScore` already out of 60, plus `ecociateRemarks`), but once they are entered keep them out of the file: an import writes whatever the file has, so it would overwrite a score edited in the app. There is no sample file: the tool starts with no organisations. The shape of `details` is in `src/lib/orgSections.ts` and `prisma/orgImport.ts`.
+- **`data/orgs.json`** (git-ignored): one entry per organisation with `key`, `name`, `website`, `internalQueries`, and `details`. M&E scores can also be given here (`ecociateScore` already out of 60, plus `ecociateRemarks`), but once they are entered keep them out of the file: an import writes whatever the file has, so it would overwrite a score edited in the app. The four finalists (B2R Technologies, Futwork, Karya and Myna Mahila Foundation, from the finalists reveal) are listed by name and sector in `data/finalists.json`, which is committed. Every Vercel build adds any finalist whose key is not in the database yet and never changes one that is, so their details can be loaded later from `data/orgs.json` using the same keys. The shape of `details` is in `src/lib/orgSections.ts` and `prisma/orgImport.ts`.
 - Load it with:
 
   ```bash

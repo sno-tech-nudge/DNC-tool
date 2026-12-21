@@ -7,7 +7,7 @@ import { SettingsTabs } from './SettingsTabs';
 export function SettingsFrame({ user, subtitle, children }: { user: User; subtitle?: string; children: React.ReactNode }) {
   return (
     <Shell user={user}>
-      <PageBanner eyebrow="DNC tool · admin" title="settings" subtitle={subtitle} />
+      <PageBanner eyebrow="Digital Naukri Challenge · admin" title="settings" subtitle={subtitle} />
       <div className="wrap stack">
         <SettingsTabs />
         {children}

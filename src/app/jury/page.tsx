@@ -14,7 +14,7 @@ export default async function JuryList() {
   return (
     <Shell user={user}>
       <PageBanner
-        eyebrow="DNC tool · jury review"
+        eyebrow="Digital Naukri Challenge · jury review"
         title="organisations"
       />
       <div className="wrap">

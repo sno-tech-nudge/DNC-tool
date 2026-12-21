@@ -44,7 +44,7 @@ export default async function JuryOrgPage({ params }: { params: { id: string } }
     <Shell user={user}>
       <div className="workspace has-footer">
       <PageBanner compact
-        eyebrow={slot ? `DNC tool · jury review · slot ${slot}` : 'DNC tool · jury review'}
+        eyebrow={slot ? `Digital Naukri Challenge · jury review · slot ${slot}` : 'Digital Naukri Challenge · jury review'}
         title={org.name}
         actions={mine ? <Pill tone="good">you scored {toJuryScale(mine.total)} / {JURY_MAX}</Pill> : <Pill tone="warn">not scored yet</Pill>}
       />

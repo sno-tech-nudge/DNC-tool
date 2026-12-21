@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ToastProvider } from '@/components/Toast';
 import '@/styles/globals.css';
 
-export const metadata: Metadata = { title: 'DNC tool', description: 'jury scoring and admin view for the DNC tool' };
+export const metadata: Metadata = { title: 'Digital Naukri Challenge', description: 'jury scoring and admin view for the Digital Naukri Challenge' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

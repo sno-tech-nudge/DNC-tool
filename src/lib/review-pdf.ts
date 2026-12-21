@@ -38,7 +38,7 @@ export async function buildReviewPdf(input: ReviewPdfInput): Promise<Uint8Array>
   const doc = await PDFDocument.create();
   doc.setTitle(`${input.orgName} - my scores`);
   doc.setAuthor(input.jurorName);
-  doc.setCreator('DNC tool');
+  doc.setCreator('Digital Naukri Challenge');
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const safe = makeSafe(font);
@@ -98,7 +98,7 @@ export async function buildReviewPdf(input: ReviewPdfInput): Promise<Uint8Array>
   // heading: the brand mark, the challenge, and whose copy this is
   page.drawRectangle({ x: MARGIN, y: y - 22, width: 22, height: 22, color: RED });
   page.drawText('d', { x: MARGIN + 7, y: y - 17, size: 15, font: bold, color: rgb(1, 1, 1) });
-  page.drawText('DNC tool', { x: MARGIN + 32, y: y - 10, size: 13, font: bold, color: INK });
+  page.drawText('Digital Naukri Challenge', { x: MARGIN + 32, y: y - 10, size: 13, font: bold, color: INK });
   page.drawText('jury scores', { x: MARGIN + 32, y: y - 22, size: 9, font, color: GREY });
   y -= 44;
   text(input.orgName, { f: bold, size: 19, gap: 2 });

@@ -20,8 +20,8 @@ export function Shell({ user, children }: { user: User; children: React.ReactNod
     <>
       <header className="header">
         <div className="header-left">
-          <Link href={home} className="brand" aria-label="DNC tool home">
-            DNC tool
+          <Link href={home} className="brand" aria-label="Digital Naukri Challenge home">
+            Digital Naukri Challenge
           </Link>
           <NavLinks items={items} />
         </div>

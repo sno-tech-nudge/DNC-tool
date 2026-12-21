@@ -106,7 +106,7 @@ h1, h2, h3 { font-weight: var(--fw-bold); line-height: 1.2; letter-spacing: -0.0
   flex-wrap: wrap;
 }
 .header-left, .header-right { display: flex; align-items: center; gap: var(--space-5); min-width: 0; }
-.brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--text-primary); font-weight: var(--fw-bold); text-transform: lowercase; letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--text-primary); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
 .brand-mark { width: 24px; height: 24px; background: var(--accent-700); color: var(--text-inverse); display: grid; place-items: center; font-size: 14px; font-weight: var(--fw-black); clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%); }
 .nav { display: flex; gap: var(--space-4); align-items: stretch; }
 .nav a { display: inline-flex; align-items: center; gap: 6px; height: var(--header-h); padding: 0 2px; font-size: var(--fs-small); font-weight: var(--fw-semibold); color: var(--text-secondary); text-decoration: none; border-bottom: 2px solid transparent; text-transform: lowercase; }
@@ -571,8 +571,38 @@ table.verdicts td.v-no { background: color-mix(in srgb, var(--status-bad) 16%, t
 .custom-weight { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--fs-small); color: var(--text-secondary); }
 .custom-weight input { width: 84px; min-height: 34px; padding: 4px 8px; }
 
-/* ---------- login: a plain centred card ---------- */
-.login-plain { min-height: 100vh; display: grid; place-items: center; padding: var(--space-6); }
-.login-card { width: min(400px, 100%); background: var(--surface-card); border: 1px solid var(--border-strong); padding: var(--space-6); }
-.login-card h1 { font-size: 24px; margin: 0 0 var(--space-1); }
-.login-card > p { margin: 0 0 var(--space-4); }
+/* ---------- login: the challenge poster as a full-screen photo, text and form on the left ----------
+   colours and type follow the Digital Naukri Challenge page on thenudge.org (brown #693d30, Montserrat).
+   This is the only coloured screen: the rest of the tool stays black, white and grey. */
+.login-hero { --dnc-brown: #693d30; --dnc-deep: #3a160c; position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--dnc-brown); color: #ffffff; }
+.login-photo { position: absolute; right: 0; bottom: 0; height: 100%; aspect-ratio: 1 / 1; max-width: 100%; background-size: cover; background-position: center; background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%); mask-image: linear-gradient(to right, transparent 0, #000 30%); }
+.login-shade { position: absolute; inset: 0; background: linear-gradient(to right, rgba(105, 61, 48, 0.8) 0, rgba(105, 61, 48, 0.45) 38%, rgba(105, 61, 48, 0.1) 62%, rgba(58, 22, 12, 0.2) 100%); pointer-events: none; }
+.login-content { position: relative; z-index: 1; height: 100%; width: min(560px, 48vw); min-width: 340px; padding: clamp(20px, 4.5vh, 48px) clamp(24px, 4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(10px, 2vh, 24px); container-type: inline-size; }
+.dp-logo { display: block; height: clamp(30px, 5.4vh, 50px); width: auto; max-width: 100%; align-self: flex-start; margin-left: -2%; }
+.dp-headline { display: flex; flex-direction: column; letter-spacing: -0.02em; --s: max(40px, min(19cqw, calc((100vh - 470px) / 3.8))); text-shadow: 0 2px 24px rgba(40, 10, 4, 0.35); }
+.dp-big { font-size: var(--s); font-weight: 600; line-height: 1; }
+.dp-mid { font-size: calc(var(--s) * 0.78); font-weight: 300; line-height: 1.05; margin-top: 0.06em; }
+.dp-tagline { font-size: clamp(15px, 2.3vh, 22px); font-weight: 400; line-height: 1.3; margin: 0; max-width: 24em; }
+.login-card { background: #ffffff; color: #1f1f1f; border: 1px solid rgba(255, 255, 255, 0.4); padding: clamp(16px, 3vh, 28px); box-shadow: 0 18px 48px rgba(40, 10, 4, 0.4); }
+.login-card h1 { font-size: clamp(22px, 3.4vh, 28px); font-weight: 600; margin: 0; }
+.login-card h1 .light { font-weight: 300; }
+.login-card > p { margin: 4px 0 clamp(10px, 2vh, 18px); }
+.login-card .btn { background: var(--dnc-brown); border-color: var(--dnc-brown); color: #ffffff; }
+.login-card .btn:hover { background: var(--dnc-deep); border-color: var(--dnc-deep); }
+.login-card input:focus { border-color: var(--dnc-brown); }
+.login-card :focus-visible { outline-color: var(--dnc-brown); }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .login-photo { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; background-position: 50% 40%; -webkit-mask-image: none; mask-image: none; }
+  .login-shade { background: linear-gradient(to bottom, rgba(105, 61, 48, 0.82) 0, rgba(105, 61, 48, 0.6) 55%, rgba(105, 61, 48, 0.9) 100%); }
+  .login-content { width: 100%; min-width: 0; max-width: 520px; margin: 0 auto; }
+  .dp-headline { --s: max(34px, min(15cqw, calc((100vh - 470px) / 3.8))); }
+}
+@media (max-height: 760px) {
+  .login-card { padding: 14px 18px; }
+  .login-card > p { display: none; }
+  .login-card h1 { margin-bottom: 8px; }
+  .login-card .stack { gap: 8px; }
+  .login-card input { padding-top: 7px; padding-bottom: 7px; }
+}
+@media (max-height: 560px) { .dp-tagline { display: none; } }

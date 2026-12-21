@@ -35,7 +35,7 @@ export default async function AdminOrgPage({ params }: { params: { id: string } 
     <Shell user={user}>
       <div className="workspace has-footer">
       <PageBanner compact
-        eyebrow={slotLabel(org) ? `DNC tool · score card · slot ${slotLabel(org)}` : 'DNC tool · score card'}
+        eyebrow={slotLabel(org) ? `Digital Naukri Challenge · score card · slot ${slotLabel(org)}` : 'Digital Naukri Challenge · score card'}
         title={org.name}
         actions={org.verdict ? <Pill tone={org.verdict === 'Y' ? 'good' : 'bad'}>verdict: {org.verdict === 'Y' ? 'yes' : 'no'}</Pill> : <Pill tone="warn">verdict pending</Pill>}
       />
