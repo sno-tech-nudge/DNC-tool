@@ -13,6 +13,7 @@ export function Shell({ user, children }: { user: User; children: React.ReactNod
   const items = isAdmin
     ? [
         { href: '/admin', label: 'admin view' },
+        { href: '/admin/jury-view', label: 'jury view' },
         { href: '/admin/settings', label: 'settings' },
       ]
     : [{ href: '/jury', label: 'organisations' }];

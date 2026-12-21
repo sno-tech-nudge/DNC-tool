@@ -26,6 +26,7 @@ export function ReviewForm({
   slotEnd,
   serverNow,
   draft,
+  preview = false,
 }: {
   orgId: string;
   existing: ScoreEntry[];
@@ -36,6 +37,8 @@ export function ReviewForm({
   serverNow: string;
   /** what the juror typed last time without submitting, if anything */
   draft: (DraftData & { savedAt: string }) | null;
+  /** the admin's jury view: the form shows as jurors see it, but nothing can be typed, saved or submitted */
+  preview?: boolean;
 }) {
   const toast = useToast();
   const router = useRouter();
@@ -49,8 +52,10 @@ export function ReviewForm({
   const locked = !access.canSubmit;
   const hasReview = existing.length > 0;
   const [rescoring, setRescoring] = React.useState(hasReview && Boolean(draft));
-  const readOnly = locked || (hasReview && !rescoring);
+  // read-only also switches off every draft save, so the preview never calls the jury-only actions
+  const readOnly = preview || locked || (hasReview && !rescoring);
   const slotNote = (() => {
+    if (preview) return 'preview: this is the review form jurors see. scoring is switched off here, so nothing can be typed, saved or submitted.';
     if (access.why === 'before' && start) return `scoring opens on ${formatMoment(start)}. until then you can read everything about the organisation.`;
     if (rescoring) return 'you are rescoring this organisation. nothing changes until you submit, and the admin is told when you do.';
     if (hasReview) return `your scores are submitted${phase === 'ended' ? ' and this slot has ended' : ''}. to change them, press rescore. the admin is told when you submit again.`;

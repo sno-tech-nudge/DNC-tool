@@ -7,7 +7,23 @@ type Status = 'idle' | 'saving' | 'saved' | 'error';
 
 /** A juror's private notes about one organisation. They save by themselves a moment after typing
  *  stops (and when the box loses focus), and only this juror can ever read them. */
-export function JurorNotes({ orgId, initial }: { orgId: string; initial: string }) {
+export function JurorNotes({ orgId, initial, preview = false }: { orgId: string; initial: string; preview?: boolean }) {
+  return preview ? <NotesPreview /> : <LiveNotes orgId={orgId} initial={initial} />;
+}
+
+/** The notes box as jurors see it, for the admin's jury view: nothing loads or saves. */
+function NotesPreview() {
+  return (
+    <section className="card" id="notes">
+      <h2>your notes</h2>
+      <p className="hint" style={{ marginBottom: 'var(--space-3)' }}>private to you: nobody else can see these. they save automatically and you can edit them any time, before and after your slot.</p>
+      <textarea aria-label="your private notes (preview)" readOnly placeholder="jot down anything you want to remember about this organisation" style={{ width: '100%', minHeight: 120 }} />
+      <p className="hint notes-status">preview: notes are switched off here.</p>
+    </section>
+  );
+}
+
+function LiveNotes({ orgId, initial }: { orgId: string; initial: string }) {
   const [text, setText] = React.useState(initial);
   const [status, setStatus] = React.useState<Status>(initial ? 'saved' : 'idle');
   const lastSaved = React.useRef(initial);
