@@ -1,14 +1,10 @@
-import { Montserrat } from 'next/font/google';
 import bg from './login-bg.webp';
 import logo from './prize-logo.webp';
 import { LoginForm } from './LoginForm';
 
-// the challenge page on thenudge.org sets everything in Montserrat; only the sign-in screen uses it
-const montserrat = Montserrat({ subsets: ['latin'], weight: ['300', '400', '600', '700'], display: 'swap' });
-
 export default function LoginPage() {
   return (
-    <div className={`login-hero ${montserrat.className}`}>
+    <div className="login-hero">
       <div className="login-photo" style={{ backgroundImage: `url(${bg.src})` }} aria-hidden="true" />
       <div className="login-shade" aria-hidden="true" />
 

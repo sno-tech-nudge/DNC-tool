@@ -16,10 +16,10 @@ export interface ReviewPdfInput {
 
 const PAGE = { w: 595.28, h: 841.89 }; // A4
 const MARGIN = 50;
-const RED = rgb(0, 0, 0); // plain black: the tool has no colour scheme
-const INK = rgb(0, 0, 0);
-const GREY = rgb(0.4, 0.4, 0.4);
-const LINE = rgb(0.8, 0.8, 0.8);
+const RED = rgb(105 / 255, 61 / 255, 48 / 255); // The/Nudge logo brown, the darkest colour on the page
+const INK = rgb(105 / 255, 61 / 255, 48 / 255); // text is brown, never black
+const GREY = rgb(154 / 255, 102 / 255, 85 / 255); // muted brown
+const LINE = rgb(221 / 255, 208 / 255, 204 / 255); // brand taupe hairlines
 
 const stamp = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 

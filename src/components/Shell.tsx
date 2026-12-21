@@ -5,6 +5,7 @@ import { logoutAction } from '@/lib/auth/actions';
 import { SidePanel } from './SidePanel';
 import { RubricGuide } from './RubricGuide';
 import { NavLinks } from './NavLinks';
+import wordmark from './thenudge-wordmark.png';
 
 export function Shell({ user, children }: { user: User; children: React.ReactNode }) {
   const isAdmin = user.role === 'ADMIN';
@@ -21,7 +22,8 @@ export function Shell({ user, children }: { user: User; children: React.ReactNod
       <header className="header">
         <div className="header-left">
           <Link href={home} className="brand" aria-label="Digital Naukri Challenge home">
-            Digital Naukri Challenge
+            <img className="brand-logo" src={wordmark.src} alt="The/Nudge" width={wordmark.width} height={wordmark.height} />
+            <span className="brand-name">Digital Naukri Challenge</span>
           </Link>
           <NavLinks items={items} />
         </div>
